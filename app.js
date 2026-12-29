@@ -99,16 +99,16 @@
     },
     {
       id: "under-15k",
-      label: "HK$15,000 以下（僅領免費避坑清單）",
-      desc: "純領取酒店 5 大防雷清單，不發推銷訊息",
+      label: "HK$15,000 以下（僅領免費場地清單）",
+      desc: "純領取酒店 5 大核心核對清單，不發推銷訊息",
       isQualified: false,
       tag: "免費清單",
       tagMuted: true,
       summary: "若預算在 HK$15,000 以下，我們坦白建議把費用優先投放在「乾淨畫架迎賓牌＋鮮花花束＋酒店自帶基礎背景」，避開廉價亮面噴畫反而顯得更高級。",
       bullets: [
-        "避免低價全包陷阱：留意運輸、拆裝與深夜加班費是否另計，簽約前務必逐條問清。",
+        "留意細節報價範圍：簽約前請逐條確認運輸、拆裝與深夜撤場加時費是否已包含在內。",
         "聰明省錢法：選擇霧面棉布或純淨素色牆面，把預算集中在 1–2 束精緻焦點花與相架擺設。",
-        "本頁已為你整理下方《問酒店經理必問 5 條防隱形收費清單》，可免費複製或下載隨身使用。",
+        "本頁已為你整理下方《酒店場地 5 大核心核對清單》，可免費複製或下載隨身使用。",
       ],
     },
   ];
@@ -378,7 +378,7 @@
   function buildChecklistPlainText() {
     const { venue, budget, style, scale } = getSelectedModels();
     const lines = [
-      "《SANDWISH 三部曲｜問酒店經理必問 5 條防隱形收費清單》",
+      "《SANDWISH 三部曲｜酒店場地 5 大核心核對清單》",
       `備註：${CONFIG.disclaimer}`,
       "",
       `【我的配置參考】`,
@@ -390,7 +390,7 @@
       `・賓客規模與建議寬度：${scale.label}（${scale.width}）`,
       `・建議 Backdrop 尺寸：寬 ${scale.width} × 高 ${venue.heightRange}`,
       "",
-      "【問酒店經理必問 5 條】",
+      "【問酒店經理 5 項核心核對】",
       ...HOTEL_CHECKLIST.map((item) => `□ ${item.title}\n   ${item.detail}`),
       "",
       `參考來源：${state.utm.utm_source} / ${state.utm.utm_campaign}`,
@@ -403,7 +403,7 @@
   function buildWhatsAppUrl() {
     const { venue, budget, style, scale } = getSelectedModels();
     const messageLines = [
-      "你好 SANDWISH 三部曲！我剛完成 60 秒婚禮佈置防雷計算器，想預約睇實體色板及查詢檔期：",
+      "你好 SANDWISH 三部曲！我剛完成 60 秒婚禮佈置空間規格指南，想預約睇實體色板及查詢檔期：",
       "",
       `・場地類型：${venue.label}`,
       `・場地名稱：${state.venueName || "待定"}`,
@@ -540,10 +540,10 @@
       utilityRow.classList.add("utility-row--single");
       ctaContainer.innerHTML = `
         <p class="cta-eyebrow">FREE CHECKLIST · 零推銷免費領取</p>
-        <h3 class="cta-title">先把這份防雷清單存進手機吧</h3>
-        <p class="cta-note">目前預算建議以高性價比輕佈置為主；我們不提供此區間之一對一客製報價，但歡迎免費複製或下載《酒店 5 大防雷清單》傍身。</p>
+        <h3 class="cta-title">先把這份場地核對清單存進手機吧</h3>
+        <p class="cta-note">目前預算建議以高性價比輕佈置為主；我們不提供此區間之一對一客製報價，但歡迎免費複製或下載《酒店 5 大核對清單》傍身。</p>
         <button type="button" id="btn-free-copy-primary" class="btn-secondary btn-secondary--highlight">
-          免費複製《酒店 5 大防雷清單》
+          免費複製《酒店 5 大核對清單》
         </button>
       `;
       document
@@ -569,7 +569,7 @@
         document.execCommand("copy");
         document.body.removeChild(ta);
       }
-      showToast("已複製《酒店 5 大防雷清單》，可直接貼給未婚夫或長老！");
+      showToast("已複製《酒店 5 大核對清單》，可直接貼給未婚夫或長老！");
     } catch (_) {
       showToast("複製失敗，請改用「下載清單 (.txt)」保存。");
     }
@@ -581,12 +581,12 @@
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `SANDWISH_酒店5大防雷清單_${state.refId || "HK"}.txt`;
+    a.download = `SANDWISH_酒店5大核對清單_${state.refId || "HK"}.txt`;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
     setTimeout(() => URL.revokeObjectURL(url), 1000);
-    showToast("已開始下載《酒店 5 大防雷清單》(.txt)");
+    showToast("已開始下載《酒店 5 大核對清單》(.txt)");
   }
 
   function bindEvents() {
