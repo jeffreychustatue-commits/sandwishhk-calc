@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="zh-HK">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>SANDWISH 三部曲｜60 秒香港婚禮佈置預算與規格防雷計算器</title>
+  <meta name="description" content="免登入、免留電話，60 秒為香港準新人生成專屬婚禮佈置空間配置參考卡，含建議 Backdrop 尺寸、啞面防反光材質理由及問酒店經理必問 5 條防隱形收費清單。">
+  <meta name="theme-color" content="#FAF7F2">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="SANDWISH 三部曲｜60 秒香港婚禮佈置預算與規格防雷計算器">
+  <meta property="og:description" content="免登入・免留電話｜即時產出《專屬空間配置參考卡》及《問酒店經理必問 5 條防隱形收費清單》。">
+  <meta property="og:locale" content="zh_HK">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true"></div>
+
+  <div class="page-shell">
+    <!-- Top mandatory disclaimer strip -->
+    <div class="disclaimer-bar" role="note">
+      <span class="disclaimer-dot" aria-hidden="true"></span>
+      <span>預算參考區間與視覺規格示意，正式報價以實地勘場與花材檔期為準</span>
+    </div>
+
+    <header class="brand-header">
+      <div class="brand-lockup">
+        <span class="hairline" aria-hidden="true"></span>
+        <span class="brand-eyebrow">SANDWISH 三部曲 · HONG KONG</span>
+        <span class="hairline" aria-hidden="true"></span>
+      </div>
+      <h1 class="hero-title">60 秒香港婚禮佈置<br>預算與規格防雷計算器</h1>
+      <p class="hero-subtitle">零後端・免登入・免留電話｜即時生成專屬空間配置參考卡</p>
+    </header>
+
+    <main id="app" class="app-container" aria-live="polite">
+      <!-- Progress indicator (hidden on result view) -->
+      <section id="progress-bar-wrap" class="progress-wrap" aria-label="測算進度">
+        <div class="progress-meta">
+          <button type="button" id="btn-back" class="btn-back" hidden>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M15 18l-6-6 6-6"/>
+            </svg>
+            返回上一步
+          </button>
+          <span id="step-counter" class="step-counter">STEP 01 / 04</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="1" aria-valuemax="4" aria-valuenow="1" id="progress-track">
+          <div class="progress-fill" id="progress-fill" style="width: 25%"></div>
+        </div>
+        <div class="progress-labels" aria-hidden="true">
+          <span class="is-active" data-step-label="1">場地</span>
+          <span data-step-label="2">預算</span>
+          <span data-step-label="3">風格</span>
+          <span data-step-label="4">規模</span>
+        </div>
+      </section>
+
+      <!-- Step 1: Venue Type -->
+      <section class="step-panel is-visible" data-step="1" aria-labelledby="q1-title">
+        <div class="step-heading">
+          <p class="step-kicker">01 · VENUE TYPE</p>
+          <h2 id="q1-title">你的婚禮或活動場地屬於哪一類？</h2>
+          <p class="step-hint">不同場地的燈光與進場限制，直接決定背板高度與防反光材質。</p>
+        </div>
+        <div class="option-grid" id="options-venue" role="radiogroup" aria-labelledby="q1-title"></div>
+      </section>
+
+      <!-- Step 2: Budget Band -->
+      <section class="step-panel" data-step="2" aria-labelledby="q2-title" hidden>
+        <div class="step-heading">
+          <p class="step-kicker">02 · ESTIMATED BUDGET</p>
+          <h2 id="q2-title">預計佈置預算區間（港幣）？</h2>
+          <p class="step-hint">如實選擇即可，我們會按預算匹配最務實的配置建議與避坑重點。</p>
+        </div>
+        <div class="option-grid" id="options-budget" role="radiogroup" aria-labelledby="q2-title"></div>
+      </section>
+
+      <!-- Step 3: Aesthetic Style -->
+      <section class="step-panel" data-step="3" aria-labelledby="q3-title" hidden>
+        <div class="step-heading">
+          <p class="step-kicker">03 · AESTHETIC PALETTE</p>
+          <h2 id="q3-title">最接近你心目中的美學風格？</h2>
+          <p class="step-hint">點擊色盤預覽主副色搭配，結果卡將一併顯示方便與長老核對。</p>
+        </div>
+        <div class="option-grid option-grid--styles" id="options-style" role="radiogroup" aria-labelledby="q3-title"></div>
+      </section>
+
+      <!-- Step 4: Scale & Optional Info -->
+      <section class="step-panel" data-step="4" aria-labelledby="q4-title" hidden>
+        <div class="step-heading">
+          <p class="step-kicker">04 · GUEST SCALE &amp; DETAILS</p>
+          <h2 id="q4-title">預計賓客規模／迎賓區寬度？</h2>
+          <p class="step-hint">決定合照容納人數與視覺飽滿度，避免人多時背景過窄穿幫。</p>
+        </div>
+        <div class="option-grid" id="options-scale" role="radiogroup" aria-labelledby="q4-title"></div>
+
+        <div class="optional-fields">
+          <div class="optional-header">
+            <span class="optional-tag">選填資訊</span>
+            <span>方便一併印上參考卡，未知亦可留空</span>
+          </div>
+          <div class="field-row">
+            <label class="field-group" for="input-date">
+              <span class="field-label">婚期／活動日期</span>
+              <input type="date" id="input-date" name="event_date" class="field-input">
+            </label>
+            <label class="field-group" for="input-venue-name">
+              <span class="field-label">場地名稱</span>
+              <input type="text" id="input-venue-name" name="venue_name" class="field-input" maxlength="60" placeholder="例：瑰麗酒店宴會廳 / 淺水灣露台">
+            </label>
+          </div>
+        </div>
+
+        <div class="step-submit-wrap">
+          <button type="button" id="btn-generate" class="btn-primary" disabled>
+            生成專屬空間配置參考卡
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14"/><path d="M13 6l6 6-6 6"/>
+            </svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- Result View -->
+      <section id="result-view" class="result-view" hidden aria-label="專屬空間配置參考卡">
+        <div class="result-intro-actions">
+          <span class="screenshot-hint">✦ 建議截圖轉發未婚夫與四大長老對焦</span>
+          <button type="button" id="btn-edit-top" class="btn-text">修改選項</button>
+        </div>
+
+        <!-- Keepsake Card -->
+        <article id="spec-card" class="spec-card">
+          <div class="corner corner-tl" aria-hidden="true"></div>
+          <div class="corner corner-tr" aria-hidden="true"></div>
+          <div class="corner corner-bl" aria-hidden="true"></div>
+          <div class="corner corner-br" aria-hidden="true"></div>
+
+          <header class="card-header">
+            <p class="card-kicker">BESPOKE SPATIAL SPEC CARD</p>
+            <h2 class="card-title">《SANDWISH 專屬空間<br class="mobile-br">配置參考卡》</h2>
+            <p class="card-disclaimer">預算參考區間與視覺規格示意，正式報價以實地勘場與花材檔期為準</p>
+            <div class="card-meta-strip">
+              <span id="card-ref-id">REF #SW-HK</span>
+              <span aria-hidden="true">·</span>
+              <span id="card-utm-badge">IG Bio 專屬測算</span>
+            </div>
+          </header>
+
+          <!-- User Summary Grid -->
+          <div class="spec-grid" id="card-summary-grid"></div>
+
+          <!-- Optional Date & Venue Bar -->
+          <div class="card-optional-bar" id="card-optional-bar" hidden></div>
+
+          <!-- Palette Preview Bar -->
+          <div class="palette-strip" id="card-palette-strip"></div>
+
+          <!-- Backdrop Recommendation & Anti-Glare Reasoning -->
+          <section class="card-section">
+            <div class="section-label-row">
+              <h3 class="section-title">建議 Backdrop 尺寸與材質規格</h3>
+              <span class="section-badge" id="card-dimension-badge">—</span>
+            </div>
+            <div class="spec-callout" id="card-backdrop-detail"></div>
+          </section>
+
+          <!-- Tiered Allocation Advice -->
+          <section class="card-section">
+            <h3 class="section-title" id="card-tier-title">空間配置重點建議</h3>
+            <ul class="bullet-list" id="card-tier-list"></ul>
+          </section>
+
+          <!-- Mandatory 5 Venue Questions Checklist -->
+          <section class="card-section checklist-section">
+            <div class="section-label-row">
+              <h3 class="section-title">問酒店經理必問 5 條防隱形收費清單</h3>
+              <span class="section-sub-note">可逐項點選勾記</span>
+            </div>
+            <p class="checklist-desc">簽署場地或佈置合約前，建議逐條書面確認，避免活動當日突然增加數千元附加費：</p>
+            <ul class="checklist" id="hotel-checklist"></ul>
+          </section>
+
+          <footer class="card-footer">
+            <span>SANDWISH 三部曲 · @sandwishhk</span>
+            <span>Sculpted Florals. Bespoke Spaces.</span>
+          </footer>
+        </article>
+
+        <!-- Dynamic Lead-Filter CTA Area -->
+        <div id="cta-container" class="cta-container"></div>
+
+        <!-- Secondary Utility Actions -->
+        <div class="utility-row">
+          <button type="button" id="btn-copy-checklist" class="btn-secondary">
+            複製《酒店 5 大防雷清單》
+          </button>
+          <button type="button" id="btn-download-checklist" class="btn-secondary">
+            下載清單 (.txt)
+          </button>
+        </div>
+
+        <div class="restart-wrap">
+          <button type="button" id="btn-restart" class="btn-text">重新測算另一套場地規格</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>SANDWISH 三部曲（香港訂製婚禮・商業活動・空間裝置）｜<a href="https://www.instagram.com/sandwishhk/" target="_blank" rel="noopener noreferrer">@sandwishhk</a></p>
+      <p class="privacy-note">本計算器完全於瀏覽器本機運行，免登入、不儲存或上傳任何個人聯絡資料。</p>
+    </footer>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
