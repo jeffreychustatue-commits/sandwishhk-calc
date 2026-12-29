@@ -99,16 +99,15 @@
     },
     {
       id: "under-15k",
-      label: "HK$15,000 以下（僅領免費場地清單）",
-      desc: "純領取酒店 5 大核心核對清單，不發推銷訊息",
-      isQualified: false,
-      tag: "免費清單",
-      tagMuted: true,
-      summary: "若預算在 HK$15,000 以下，我們坦白建議把費用優先投放在「乾淨畫架迎賓牌＋鮮花花束＋酒店自帶基礎背景」，避開廉價亮面噴畫反而顯得更高級。",
+      label: "HK$15,000 以下",
+      desc: "精簡迎賓與輕花藝配置（歡迎聯絡我們配對合適方案）",
+      isQualified: true,
+      tag: "輕奢精簡",
+      summary: "預算在 HK$15,000 以下同樣可以打造俐落質感，建議將費用集中於精緻迎賓焦點、當季鮮花主視覺與潔淨霧面背景，歡迎直接 WhatsApp 告訴我們場地條件，為你配對最合適的方案。",
       bullets: [
-        "留意細節報價範圍：簽約前請逐條確認運輸、拆裝與深夜撤場加時費是否已包含在內。",
-        "聰明省錢法：選擇霧面棉布或純淨素色牆面，把預算集中在 1–2 束精緻焦點花與相架擺設。",
-        "本頁已為你整理下方《酒店場地 5 大核心核對清單》，可免費複製或下載隨身使用。",
+        "焦點配置：以潔淨霧面棉布或素色背板搭配精緻迎賓畫架，集中呈現品牌與新人名字視覺。",
+        "花藝與細節：將預算聚焦於 1–2 組高質感當季焦點花與收禮桌陳設，避免分散而顯單薄。",
+        "前期核對：簽約前請配合下方《酒店場地 5 大核心核對清單》確認運輸、進撤場時段與場地規範。",
       ],
     },
   ];
@@ -491,9 +490,7 @@
     `;
 
     // Budget Tier Advice
-    document.getElementById("card-tier-title").textContent = budget.isQualified
-      ? `空間配置重點（${budget.label}）`
-      : "預算 HK$15,000 以下誠實配置建議";
+    document.getElementById("card-tier-title").textContent = `空間配置重點（${budget.label}）`;
     document.getElementById("card-tier-list").innerHTML = [
       `<li>${escapeHtml(budget.summary)}</li>`,
       ...budget.bullets.map((b) => `<li>${escapeHtml(b)}</li>`),
@@ -514,42 +511,25 @@
       `;
     }).join("");
 
-    // Automated Lead Filter CTA Area
+    // WhatsApp CTA for all budget tiers
     const ctaContainer = document.getElementById("cta-container");
     const btnCopySecondary = document.getElementById("btn-copy-checklist");
     const utilityRow = document.querySelector(".utility-row");
-    if (budget.isQualified) {
-      btnCopySecondary.hidden = false;
-      utilityRow.classList.remove("utility-row--single");
-      const waUrl = buildWhatsAppUrl();
-      ctaContainer.innerHTML = `
-        <p class="cta-eyebrow">STEP NEXT · 預約實體質感確認</p>
-        <h3 class="cta-title">睇過實物色板，比看網圖更安心</h3>
-        <p class="cta-note">系統已自動為你帶入上述場地、婚期、預算帶、風格與寬度規格，無需重複打字即可直接查詢檔期。</p>
-        <a id="btn-whatsapp-cta" class="btn-whatsapp" href="${escapeHtml(waUrl)}" target="_blank" rel="noopener noreferrer">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.74.45 3.44 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2zm5.79 14.08c-.24.68-1.42 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.93-4.37-.14-.2-1.18-1.57-1.18-2.99 0-1.42.74-2.12 1.01-2.41.26-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2.01.89 2.15.07.14.12.31.02.5-.1.2-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.59.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.26.1 1.67.79 1.96.93.29.14.48.22.55.34.07.12.07.69-.17 1.37z"/>
-          </svg>
-          <span>一鍵帶上以上規格<br>WhatsApp 預約睇實體色板</span>
-        </a>
-        <p class="cta-subnote">零硬銷・僅協助核對實體色板、尺寸與場地可行性</p>
-      `;
-    } else {
-      // Strictly NO WhatsApp quote button for < HK$15,000 tier
-      btnCopySecondary.hidden = true;
-      utilityRow.classList.add("utility-row--single");
-      ctaContainer.innerHTML = `
-        <p class="cta-eyebrow">FREE CHECKLIST · 零推銷免費領取</p>
-        <h3 class="cta-title">先把這份場地核對清單存進手機吧</h3>
-        <p class="cta-note">目前預算建議以高性價比輕佈置為主；我們不提供此區間之一對一客製報價，但歡迎免費複製或下載《酒店 5 大核對清單》傍身。</p>
-        <button type="button" id="btn-free-copy-primary" class="btn-secondary btn-secondary--highlight">
-          免費複製《酒店 5 大核對清單》
-        </button>
-      `;
-      document
-        .getElementById("btn-free-copy-primary")
-        .addEventListener("click", copyChecklist);
-    }
+    btnCopySecondary.hidden = false;
+    utilityRow.classList.remove("utility-row--single");
+    const waUrl = buildWhatsAppUrl();
+    ctaContainer.innerHTML = `
+      <p class="cta-eyebrow">STEP NEXT · 預約實體質感確認</p>
+      <h3 class="cta-title">睇過實物色板，比看網圖更安心</h3>
+      <p class="cta-note">系統已自動為你帶入上述場地、婚期、預算帶、風格與寬度規格，無需重複打字即可直接聯絡我們查詢檔期與配對方案。</p>
+      <a id="btn-whatsapp-cta" class="btn-whatsapp" href="${escapeHtml(waUrl)}" target="_blank" rel="noopener noreferrer">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.74.45 3.44 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2zm5.79 14.08c-.24.68-1.42 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.93-4.37-.14-.2-1.18-1.57-1.18-2.99 0-1.42.74-2.12 1.01-2.41.26-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2.01.89 2.15.07.14.12.31.02.5-.1.2-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.59.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.26.1 1.67.79 1.96.93.29.14.48.22.55.34.07.12.07.69-.17 1.37z"/>
+        </svg>
+        <span>一鍵帶上以上規格<br>WhatsApp 聯絡我們查詢方案</span>
+      </a>
+      <p class="cta-subnote">零硬銷・僅協助核對實體色板、尺寸與場地可行性</p>
+    `;
 
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
